@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Bi from '../components/Bi.astro';
+import Figure from '../components/Figure.astro';
+import PageHead from '../components/PageHead.astro';
+import {
+  conferencePapers,
+  patentFigure,
+  patentNote,
+  patents,
+  publicationNote,
+  sciPapers,
+} from '../data/publications';
+import type { L } from '../data/types';
+
+const title: L = { zh: '著作', en: 'Publications' };
+const description: L = {
+  zh: '5 篇 SCI 期刊、5 篇會議論文，以及 6 件發明專利申請。',
+  en: 'Five SCI papers, five conference papers, and six invention filings.',
+};
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    kicker={{ zh: '論文 · 專利', en: 'Papers · Patents' }}
+    title={{ zh: '論文發表與專利', en: 'Papers and patents' }}
+    lede={publicationNote}
+  />
+
+  <h2><Bi text={{ zh: 'SCI 期刊（5）', en: 'SCI journals (5)' }} /></h2>
+  {
+    sciPapers.map((paper) => (
+      <article class="paper">
+        <span class="tag"><Bi text={paper.tag} /></span>
+        <p class="citation">{paper.citation}</p>
+        <p class="detail"><Bi text={paper.detail} /></p>
+        {paper.href && <p><a href={paper.href}>{paper.href.replace('https://', '')}</a></p>}
+      </article>
+    ))
+  }
+
+  <h2><Bi text={{ zh: '會議論文（5）', en: 'Conference papers (5)' }} /></h2>
+  {
+    conferencePapers.map((paper) => (
+      <article class="paper">
+        <span class="tag"><Bi text={paper.tag} /></span>
+        <p class="citation">{paper.citation}</p>
+        <p class="detail"><Bi text={paper.detail} /></p>
+        {paper.href && <p><a href={paper.href}>{paper.href.replace('https://', '')}</a></p>}
+      </article>
+    ))
+  }
+
+  <h2><Bi text={{ zh: '專利（6）', en: 'Patents (6)' }} /></h2>
+  <p class="note"><Bi text={patentNote} /></p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><Bi text={{ zh: '名稱', en: 'Title' }} /></th>
+          <th><Bi text={{ zh: '地區', en: 'Region' }} /></th>
+          <th><Bi text={{ zh: '號碼', en: 'Number' }} /></th>
+          <th><Bi text={{ zh: '期間', en: 'Period' }} /></th>
+          <th><Bi text={{ zh: '發明人', en: 'Inventors' }} /></th>
+          <th><Bi text={{ zh: '專利權人', en: 'Assignee' }} /></th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          patents.map((patent) => (
+            <tr>
+              <td><Bi text={patent.title} /></td>
+              <td><Bi text={patent.region} /></td>
+              <td>{patent.number}</td>
+              <td>{patent.period}</td>
+              <td>{patent.inventors}</td>
+              <td><Bi text={patent.assignee} /></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <Figure src={patentFigure.src} alt={patentFigure.alt} />
+</Base>

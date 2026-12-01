@@ -1,0 +1,17 @@
+---
+import type { L } from '../data/types';
+import Bi from './Bi.astro';
+
+interface Props {
+  kicker: L;
+  title: L;
+  lede?: L;
+}
+const { kicker, title, lede } = Astro.props;
+---
+
+<header class="page-head">
+  <p class="kicker"><Bi text={kicker} /></p>
+  <h1><Bi text={title} /></h1>
+  {lede && <p class="lede"><Bi text={lede} block /></p>}
+</header>

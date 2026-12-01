@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import Bi from '../components/Bi.astro';
+import Gallery from '../components/Gallery.astro';
+import PageHead from '../components/PageHead.astro';
+import {
+  bicycleAlliance,
+  caseDisclaimer,
+  cases,
+  iiiHostNote,
+  iiiProjects,
+  ocuProjects,
+  partners,
+  revenue,
+  revenueNote,
+  sidePhotos,
+  visitNote,
+  visits,
+} from '../data/industry';
+import type { L } from '../data/types';
+
+const title: L = { zh: '產學', en: 'Industry' };
+const description: L = {
+  zh: '僑光時期產學計畫、資策會計畫績效，以及半導體、自行車與金屬加工案例。',
+  en: 'Industry projects and earlier manufacturing cases in semiconductors, bicycles, and metalworking.',
+};
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    kicker={{ zh: '研究計畫 · 產學案例', en: 'Projects · Cases' }}
+    title={{ zh: '產學合作', en: 'Work with industry' }}
+    lede={caseDisclaimer}
+  />
+
+  <h2><Bi text={{ zh: '114 年執行中的計畫', en: 'Projects under way in ROC year 114' }} /></h2>
+  <p>
+    <Bi
+      text={{
+        zh: '簡報標題為「僑光科技大學個人目前執行產學合作計畫」。',
+        en: 'The slide title is “industry projects I am currently carrying at Overseas Chinese University.”',
+      }}
+    />
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><Bi text={{ zh: '計畫', en: 'Project' }} /></th>
+          <th><Bi text={{ zh: '委託單位', en: 'Sponsor' }} /></th>
+          <th><Bi text={{ zh: '金額', en: 'Amount' }} /></th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          ocuProjects.map((project) => (
+            <tr>
+              <td><Bi text={project.name} /></td>
+              <td><Bi text={project.sponsor} /></td>
+              <td>{project.amount}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2><Bi text={{ zh: '資策會時期的科專與民收', en: 'III programs and non-government revenue' }} /></h2>
+  <p class="note"><Bi text={iiiHostNote} /></p>
+  <ul>
+    {iiiProjects.map((item) => <li><Bi text={item.text} /></li>)}
+  </ul>
+  <p><Bi text={revenueNote} /></p>
+  <ul>
+    {revenue.map((item) => <li><Bi text={item} /></li>)}
+  </ul>
+  <h3><Bi text={{ zh: '中部自行車數位轉型', en: 'Bicycle digital transformation in central Taiwan' }} /></h3>
+  <ul>
+    {bicycleAlliance.map((item) => <li><Bi text={item} /></li>)}
+  </ul>
+  <Gallery items={sidePhotos} />
+  <div class="logos">
+    {
+      partners.map((logo) => (
+        <img
+          src={logo.src}
+          alt={logo.alt.zh}
+          data-alt-zh={logo.alt.zh}
+          data-alt-en={logo.alt.en}
+          loading="lazy"
+          decoding="async"
+        />
+      ))
+    }
+  </div>
+
+  <h2><Bi text={{ zh: '案例', en: 'Cases' }} /></h2>
+  {
+    cases.map((item) => (
+      <section id={item.id}>
+        <h3><Bi text={item.title} /></h3>
+        {item.paragraphs.map((paragraph) => <p><Bi text={paragraph} /></p>)}
+        <Gallery items={item.photos} />
+      </section>
+    ))
+  }
+
+  <h2><Bi text={{ zh: '現場訪視', en: 'Shop-floor visits' }} /></h2>
+  <p><Bi text={visitNote} /></p>
+  <Gallery items={visits} />
+</Base>

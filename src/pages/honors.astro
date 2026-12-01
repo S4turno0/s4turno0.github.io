@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Bi from '../components/Bi.astro';
+import Gallery from '../components/Gallery.astro';
+import PageHead from '../components/PageHead.astro';
+import { innotech2018, listedAwards, media, mediaNote, outreach, outreachNote, paperAwards } from '../data/honors';
+import type { L } from '../data/types';
+
+const title: L = { zh: '榮譽', en: 'Honors' };
+const description: L = {
+  zh: 'R&D 100、電機與精密工程獎項、2018 創新技術博覽會銀牌，以及媒體報導與偏鄉科技教育。',
+  en: 'R&D 100, electrical and precision-engineering awards, the 2018 Innotech silver, press, and rural science education.',
+};
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    kicker={{ zh: '獲獎 · 媒體 · 社會責任', en: 'Awards · Press · Outreach' }}
+    title={{ zh: '獲獎與報導', en: 'Awards and press' }}
+    lede={paperAwards}
+  />
+
+  {
+    listedAwards.map((award) => (
+      <article class="award">
+        <h2><Bi text={award.title} /></h2>
+        <p><Bi text={award.body} /></p>
+        {award.photos && <Gallery items={award.photos} wide />}
+      </article>
+    ))
+  }
+
+  <article class="award">
+    <p class="kicker"><Bi text={{ zh: '另案登錄', en: 'Listed separately' }} /></p>
+    <h2><Bi text={innotech2018.title} /></h2>
+    <p><Bi text={innotech2018.body} /></p>
+    {innotech2018.photos && <Gallery items={innotech2018.photos} wide />}
+  </article>
+
+  <h2><Bi text={{ zh: '媒體報導', en: 'Press' }} /></h2>
+  <p class="note"><Bi text={mediaNote} /></p>
+  {
+    media.map((item) => (
+      <article class="panel">
+        <p><Bi text={item.quote} /></p>
+        <p class="detail"><Bi text={item.caption} /></p>
+        <Gallery items={[item.photo]} wide />
+      </article>
+    ))
+  }
+
+  <h2><Bi text={{ zh: '社會責任', en: 'Outreach' }} /></h2>
+  <p><Bi text={outreachNote} /></p>
+  <Gallery items={outreach} />
+</Base>

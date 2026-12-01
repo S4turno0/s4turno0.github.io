@@ -1,0 +1,14 @@
+---
+import type { L } from '../data/types';
+
+interface Props {
+  text: L;
+  block?: boolean;
+}
+const { text, block = false } = Astro.props;
+---
+
+<span class:list={['bi', block && 'bi-block']}>
+  <span class="zh" lang="zh-Hant">{text.zh}</span>
+  <span class="en" lang="en">{text.en}</span>
+</span>

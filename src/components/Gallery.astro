@@ -1,0 +1,39 @@
+---
+import type { Photo } from '../data/types';
+
+interface Props {
+  items: Photo[];
+  /** Wider frames for certificates and dashboards. */
+  wide?: boolean;
+}
+const { items, wide = false } = Astro.props;
+---
+
+<ul class:list={['gallery', wide && 'gallery-wide']}>
+  {
+    items.map((item) => (
+      <li>
+        <button
+          type="button"
+          class="shot"
+          data-full={item.src}
+          data-cap-zh={item.alt.zh}
+          data-cap-en={item.alt.en}
+        >
+          <img
+            src={item.src}
+            alt={item.alt.zh}
+            data-alt-zh={item.alt.zh}
+            data-alt-en={item.alt.en}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="shot-cap">
+            <span class="zh" lang="zh-Hant">{item.alt.zh}</span>
+            <span class="en" lang="en">{item.alt.en}</span>
+          </span>
+        </button>
+      </li>
+    ))
+  }
+</ul>

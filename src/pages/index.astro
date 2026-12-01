@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Bi from '../components/Bi.astro';
+import { intro, profile } from '../data/site';
+import { themes } from '../data/research';
+import type { L } from '../data/types';
+
+const title: L = { zh: '首頁', en: 'Home' };
+const description: L = {
+  zh: '王孝裕博士，國立雲林科技大學電機工程系助理教授。研究涵蓋 AI 智慧製造、感測與控制、邊緣運算與永續機電。',
+  en: 'Dr. Hsiao-Yu Wang, Assistant Professor of Electrical Engineering at National Yunlin University of Science and Technology.',
+};
+---
+
+<Base title={title} description={description}>
+  <section class="hero">
+    <img
+      class="portrait"
+      src={profile.portrait.src}
+      width="483"
+      height="528"
+      alt={profile.portrait.alt.zh}
+      data-alt-zh={profile.portrait.alt.zh}
+      data-alt-en={profile.portrait.alt.en}
+      decoding="async"
+    />
+    <div>
+      <p class="eyebrow">NYUST · since {profile.since}</p>
+      <h1>{profile.name.zh}<span class="en"> {profile.name.en}</span></h1>
+      <p class="aka">{profile.degree.en} · {profile.alsoKnownAs} · {profile.name.en}</p>
+      <p><Bi text={profile.affiliation} /></p>
+      <p class="lead"><Bi text={intro.lead} /></p>
+    </div>
+    <aside class="hero-side">
+      <img src="/images/graphics/graphic-bicycle.png" alt="" width="1600" height="1600" />
+      <p>
+        <Bi
+          text={{
+            zh: '封面自行車插圖。研究與產學案例涵蓋自行車零組件、踏板壓鑄與中部供應鏈。',
+            en: 'Cover bicycle illustration. Research and industry cases include bicycle components, pedal die casting, and the supply chain of central Taiwan.',
+          }}
+        />
+      </p>
+    </aside>
+  </section>
+
+  <ul class="stats">
+    <li class="stat"><b>15</b><Bi text={{ zh: '年產業實務', en: 'years in industry' }} /></li>
+    <li class="stat"><b>5</b><Bi text={{ zh: '篇 SCI 期刊', en: 'SCI journal papers' }} /></li>
+    <li class="stat"><b>5</b><Bi text={{ zh: '篇會議論文', en: 'conference papers' }} /></li>
+    <li class="stat"><b>6</b><Bi text={{ zh: '件發明專利申請', en: 'invention filings' }} /></li>
+  </ul>
+
+  <h2><Bi text={{ zh: '研究領域', en: 'Research areas' }} /></h2>
+  <p><Bi text={intro.expertise} /></p>
+  <div class="cards">
+    {
+      themes.map((theme) => (
+        <article class="card">
+          <h3><Bi text={theme.title} /></h3>
+          <p><Bi text={theme.body} /></p>
+        </article>
+      ))
+    }
+  </div>
+  <p><Bi text={intro.vision} /></p>
+  <p><a href="/research/"><Bi text={{ zh: '閱讀研究方法與博士論文', en: 'Read the methods and dissertation' }} /></a></p>
+</Base>

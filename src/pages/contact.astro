@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Bi from '../components/Bi.astro';
+import PageHead from '../components/PageHead.astro';
+import { contact, profile } from '../data/site';
+import type { L } from '../data/types';
+
+const title: L = { zh: '聯絡', en: 'Contact' };
+const description: L = {
+  zh: `聯絡王孝裕博士：${contact.email}，${contact.office.zh}。`,
+  en: `Contact Dr. Hsiao-Yu Wang: ${contact.email}, ${contact.office.en}.`,
+};
+
+const rows: { label: L; value: L; href?: string }[] = [
+  {
+    label: { zh: '電子郵件', en: 'Email' },
+    value: { zh: contact.email, en: contact.email },
+    href: contact.email ? `mailto:${contact.email}` : undefined,
+  },
+  {
+    label: { zh: '研究室', en: 'Office' },
+    value: contact.office,
+  },
+];
+if (contact.phone.trim()) {
+  rows.push({
+    label: { zh: '電話', en: 'Phone' },
+    value: { zh: contact.phone, en: contact.phone },
+    href: `tel:${contact.phone.replace(/\s/g, '')}`,
+  });
+}
+if (contact.orcid.trim()) {
+  rows.push({
+    label: { zh: 'ORCID', en: 'ORCID' },
+    value: { zh: contact.orcid, en: contact.orcid },
+    href: contact.orcid,
+  });
+}
+if (contact.googleScholar.trim()) {
+  rows.push({
+    label: { zh: 'Google Scholar', en: 'Google Scholar' },
+    value: { zh: contact.googleScholar, en: contact.googleScholar },
+    href: contact.googleScholar,
+  });
+}
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    kicker={{ zh: '聯絡', en: 'Contact' }}
+    title={{ zh: '寫信或到研究室', en: 'Write or visit' }}
+    lede={profile.affiliation}
+  />
+  <ul class="contact-list">
+    {
+      rows.map((row) => (
+        <li>
+          <span><Bi text={row.label} /></span>
+          <span>
+            {row.href ? (
+              <a href={row.href}><Bi text={row.value} /></a>
+            ) : (
+              <Bi text={row.value} />
+            )}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

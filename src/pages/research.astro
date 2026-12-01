@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Bi from '../components/Bi.astro';
+import Figure from '../components/Figure.astro';
+import PageHead from '../components/PageHead.astro';
+import { axes, dissertation, fieldData, methods, themes, topicsFigure } from '../data/research';
+import type { L } from '../data/types';
+
+const title: L = { zh: '研究', en: 'Research' };
+const description: L = {
+  zh: 'AI 智慧製造、感測與控制、邊緣運算、永續機電，以及不平衡資料下的品質預測。',
+  en: 'AI smart manufacturing, sensing and control, edge computing, and quality prediction on imbalanced data.',
+};
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    kicker={{ zh: '研究領域', en: 'Research' }}
+    title={{ zh: '從產線數據到可發表的方法', en: 'From line data to publishable methods' }}
+    lede={{
+      zh: '主軸是智慧製造裡的設備健康監測、異常預測、不平衡資料下的品質預測，以及 AI 邊緣決策控制。',
+      en: 'The axes are equipment health monitoring, anomaly prediction, quality prediction under imbalanced data, and AI edge decision and control.',
+    }}
+  />
+
+  <div class="cards">
+    {
+      themes.map((theme) => (
+        <article class="card">
+          <h3><Bi text={theme.title} /></h3>
+          <p><Bi text={theme.body} /></p>
+        </article>
+      ))
+    }
+  </div>
+
+  <h2><Bi text={{ zh: '論文裡的四條主軸', en: 'Four axes in the papers' }} /></h2>
+  <ul>
+    {axes.map((axis) => <li><Bi text={axis} /></li>)}
+  </ul>
+
+  <h2><Bi text={{ zh: '方法', en: 'Methods' }} /></h2>
+  {
+    methods.map((method) => (
+      <article class="panel">
+        <h3><Bi text={method.title} /></h3>
+        <p><Bi text={method.body} /></p>
+      </article>
+    ))
+  }
+  <p class="note"><Bi text={fieldData} /></p>
+  <Figure src={topicsFigure.src} alt={topicsFigure.alt} />
+
+  <h2><Bi text={dissertation.kicker} /></h2>
+  <p class="lead">{dissertation.title}</p>
+  <p>
+    <a href="/publications/"><Bi text={{ zh: '期刊與會議論文', en: 'Journal and conference papers' }} /></a>
+  </p>
+</Base>

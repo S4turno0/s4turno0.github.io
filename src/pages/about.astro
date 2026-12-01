@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import Bi from '../components/Bi.astro';
+import PageHead from '../components/PageHead.astro';
+import { education, experience, experienceNote, studyNotes } from '../data/about';
+import { intro, profile } from '../data/site';
+import type { L } from '../data/types';
+
+const title: L = { zh: '關於', en: 'About' };
+---
+
+<Base title={title} description={intro.lead}>
+  <PageHead
+    kicker={{ zh: '簡介 · 學歷 · 經歷', en: 'Profile · Education · Experience' }}
+    title={{ zh: '關於王孝裕', en: 'About Hsiao-Yu Wang' }}
+    lede={intro.lead}
+  />
+
+  <img
+    class="portrait"
+    src={profile.headshot.src}
+    width="443"
+    height="347"
+    alt={profile.headshot.alt.zh}
+    data-alt-zh={profile.headshot.alt.zh}
+    data-alt-en={profile.headshot.alt.en}
+    loading="lazy"
+    decoding="async"
+  />
+  <p><Bi text={intro.expertise} /></p>
+  <p><Bi text={intro.vision} /></p>
+  <p>
+    <Bi
+      text={{
+        zh: `英文姓名在論文與獎狀上作 Hsiao-Yu Wang（證書作 Mr. Hsiao-Yu Wang；R&D 100 獎座作 WANG, HSIAO-YU）。簡報封面另用 Shon Wang。博士學位為陽明交通大學機械工程系，2016/09–2025/07。現職自 ${profile.since} 起。`,
+        en: `Publications and certificates use Hsiao-Yu Wang (the certificate says Mr. Hsiao-Yu Wang; the R&D 100 plaque says WANG, HSIAO-YU). The deck cover also uses Shon Wang. The doctorate is in mechanical engineering at Yang Ming Chiao Tung University, September 2016–July 2025. The present appointment begins ${profile.since}.`,
+      }}
+    />
+  </p>
+
+  <h2><Bi text={{ zh: '學歷', en: 'Education' }} /></h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><Bi text={{ zh: '學位', en: 'Degree' }} /></th>
+          <th><Bi text={{ zh: '學校', en: 'School' }} /></th>
+          <th><Bi text={{ zh: '科系', en: 'Department' }} /></th>
+          <th><Bi text={{ zh: '起', en: 'From' }} /></th>
+          <th><Bi text={{ zh: '迄', en: 'To' }} /></th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          education.map((row) => (
+            <tr>
+              <td><Bi text={row.degree} /></td>
+              <td><Bi text={row.school} /></td>
+              <td><Bi text={row.dept} /></td>
+              <td>{row.start}</td>
+              <td>{row.end}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <h3><Bi text={{ zh: '簡報上的學習補充', en: 'Study notes on the slides' }} /></h3>
+  <p class="note">
+    <Bi
+      text={{
+        zh: '下列出自投影片示意，不是完整的學歷條目。',
+        en: 'The notes below are illustrative lines from a slide, not additional degree entries.',
+      }}
+    />
+  </p>
+  <ul>
+    {studyNotes.map((note) => <li><Bi text={note} /></li>)}
+  </ul>
+
+  <h2><Bi text={{ zh: '經歷', en: 'Experience' }} /></h2>
+  <p class="note"><Bi text={experienceNote} /></p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><Bi text={{ zh: '部門／中心／組', en: 'Unit' }} /></th>
+          <th><Bi text={{ zh: '專技職稱', en: 'Technical title' }} /></th>
+          <th><Bi text={{ zh: '管理職稱', en: 'Managerial title' }} /></th>
+          <th><Bi text={{ zh: '生效日', en: 'Effective' }} /></th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          experience.map((row) => (
+            <tr>
+              <td>
+                {row.org ? <Bi text={row.org} /> : <Bi text={{ zh: '（同上單位）', en: '(same unit)' }} />}
+              </td>
+              <td>{row.technical ? <Bi text={row.technical} /> : <span class="empty">—</span>}</td>
+              <td>{row.managerial ? <Bi text={row.managerial} /> : <span class="empty">—</span>}</td>
+              <td>{row.dates}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <Bi
+      text={{
+        zh: '2020 年資策會研發的「數位孿生品質決策支援系統（PDSS）」獲得 R&D 100。簡報寫由當時地方創生處中區中心王孝裕主任帶領的團隊取得。',
+        en: 'In 2020, III’s digital-twin Production Decision Support System (PDSS) won an R&D 100 Award. The deck says the team was led by Director Hsiao-Yu Wang at the central regional center of the Regional Revitalization Service Division.',
+      }}
+    />
+  </p>
+</Base>

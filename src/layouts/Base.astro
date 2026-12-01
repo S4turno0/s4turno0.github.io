@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+import Bi from '../components/Bi.astro';
+import { nav, profile } from '../data/site';
+import type { L } from '../data/types';
+
+interface Props {
+  title: L;
+  description: L;
+}
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const titleZh = `${title.zh}｜${profile.name.zh}`;
+const titleEn = `${title.en} | ${profile.name.en}`;
+function current(href: string) {
+  if (href === '/') return path === '/';
+  return path.startsWith(href);
+}
+---
+
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-title-zh={titleZh} data-title-en={titleEn}>{titleZh}</title>
+    <meta name="description" content={description.zh} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main"><Bi text={{ zh: '跳到本文', en: 'Skip to content' }} /></a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="brand" href="/">
+          <strong>{profile.name.zh}</strong>
+          <span>{profile.name.en}</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <Bi text={{ zh: '選單', en: 'Menu' }} />
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>
+                <Bi text={item.label} />
+              </a>
+            ))
+          }
+        </nav>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang-set="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <Bi text={profile.name} /> · <Bi text={profile.affiliation} />
+      </div>
+    </footer>
+    <dialog id="lightbox">
+      <div class="light-frame">
+        <img alt="" />
+        <div class="light-bar">
+          <p data-light-cap></p>
+          <button type="button" data-close>Close</button>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      const root = document.documentElement;
+      const KEY = 'hyw-lang';
+      type Lang = 'zh' | 'en';
+
+      function apply(lang: Lang) {
+        root.dataset.lang = lang;
+        root.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+        document.querySelectorAll<HTMLImageElement>('img[data-alt-zh]').forEach((img) => {
+          img.alt = lang === 'zh' ? (img.dataset.altZh ?? '') : (img.dataset.altEn ?? '');
+        });
+        document.querySelectorAll<HTMLButtonElement>('[data-lang-set]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.langSet === lang ? 'true' : 'false');
+        });
+        const title = document.querySelector('title');
+        const next = lang === 'zh' ? title?.dataset.titleZh : title?.dataset.titleEn;
+        if (next) document.title = next;
+      }
+
+      const stored = localStorage.getItem(KEY);
+      apply(stored === 'en' ? 'en' : 'zh');
+
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const langBtn = target.closest<HTMLButtonElement>('[data-lang-set]');
+        if (langBtn?.dataset.langSet === 'zh' || langBtn?.dataset.langSet === 'en') {
+          localStorage.setItem(KEY, langBtn.dataset.langSet);
+          apply(langBtn.dataset.langSet);
+        }
+      });
+
+      const navToggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+      navToggle?.addEventListener('click', () => {
+        const open = root.classList.toggle('nav-open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.querySelectorAll('#site-nav a').forEach((link) => {
+        link.addEventListener('click', () => {
+          root.classList.remove('nav-open');
+          navToggle?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      const dialog = document.querySelector<HTMLDialogElement>('#lightbox');
+      const lightImg = dialog?.querySelector('img');
+      const lightCap = dialog?.querySelector('[data-light-cap]');
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element) || !dialog || !lightImg) return;
+        const shot = target.closest<HTMLButtonElement>('[data-full]');
+        if (!shot) return;
+        const lang: Lang = root.dataset.lang === 'en' ? 'en' : 'zh';
+        const cap = lang === 'zh' ? (shot.dataset.capZh ?? '') : (shot.dataset.capEn ?? '');
+        lightImg.src = shot.dataset.full ?? '';
+        lightImg.alt = cap;
+        if (lightCap) lightCap.textContent = cap;
+        dialog.showModal();
+      });
+      dialog?.querySelector('[data-close]')?.addEventListener('click', () => dialog?.close());
+      dialog?.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    </script>
+  </body>
+</html>

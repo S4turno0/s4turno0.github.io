@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Bi from '../components/Bi.astro';
+import Gallery from '../components/Gallery.astro';
+import PageHead from '../components/PageHead.astro';
+import {
+  gradNote,
+  gradRows,
+  gradYearLabels,
+  mentoring,
+  mentoringNote,
+  teachingApproach,
+  teachingDisclaimer,
+  teachingModes,
+  undergradRows,
+  yearLabels,
+} from '../data/teaching';
+import type { L } from '../data/types';
+
+const title: L = { zh: '教學', en: 'Teaching' };
+const description: L = {
+  zh: '可開授自動控制、機械設計、機電整合，以及全英語 Robotics 與 Feedback Control。不是正式課表。',
+  en: 'Courses he can offer, including automatic control, machine design, electromechanical integration, and English-medium Robotics and Feedback Control.',
+};
+---
+
+<Base title={title} description={description}>
+  <PageHead
+    kicker={{ zh: '教學 · 學生指導', en: 'Teaching · Students' }}
+    title={{ zh: '可以開的課', en: 'Courses he can offer' }}
+    lede={teachingDisclaimer}
+  />
+  <p><Bi text={teachingApproach} /></p>
+
+  <h2><Bi text={{ zh: '教學類型', en: 'Kinds of courses' }} /></h2>
+  <div class="cards">
+    {
+      teachingModes.map((mode) => (
+        <article class="card">
+          <h3><Bi text={mode.type} /></h3>
+          <p><Bi text={mode.content} /></p>
+          <p class="detail"><Bi text={mode.note} /></p>
+        </article>
+      ))
+    }
+  </div>
+
+  <h2><Bi text={{ zh: '大學部課程表（簡報）', en: 'Undergraduate map from the deck' }} /></h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><Bi text={{ zh: '學年／修別', en: 'Term' }} /></th>
+          {yearLabels.map((label) => <th><Bi text={label} /></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          undergradRows.map((row) => (
+            <tr>
+              <th scope="row"><Bi text={row.term} /></th>
+              {row.cells.map((cell) => <td>{cell.zh ? <Bi text={cell} /> : <span class="empty">—</span>}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2><Bi text={{ zh: '研究所課程表（簡報）', en: 'Graduate map from the deck' }} /></h2>
+  <p class="note"><Bi text={gradNote} /></p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><Bi text={{ zh: '學年／修別', en: 'Term' }} /></th>
+          {gradYearLabels.map((label) => <th><Bi text={label} /></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          gradRows.map((row) => (
+            <tr>
+              <th scope="row"><Bi text={row.term} /></th>
+              {row.cells.map((cell) => <td>{cell.zh ? <Bi text={cell} /> : <span class="empty">—</span>}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2><Bi text={{ zh: '學生指導與榮譽', en: 'Students and honors' }} /></h2>
+  <p class="note"><Bi text={mentoringNote} /></p>
+  {
+    mentoring.map((item) => (
+      <article class="award">
+        <h3><Bi text={item.title} /></h3>
+        <p><Bi text={item.body} /></p>
+        <Gallery items={item.photos} />
+      </article>
+    ))
+  }
+  <p>
+    <a href="/industry/">
+      <Bi text={{ zh: '30 家企業的訪視照片在產學頁。', en: 'Photos from visits to 30 companies are on the industry page.' }} />
+    </a>
+  </p>
+</Base>
