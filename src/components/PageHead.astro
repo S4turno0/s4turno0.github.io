@@ -11,7 +11,7 @@ const { kicker, title, lede } = Astro.props;
 ---
 
 <header class="page-head">
-  <p class="kicker"><Bi text={kicker} /></p>
+  <p class="kicker"><span class="kicker-slash">//</span> <Bi text={kicker} /></p>
   <h1><Bi text={title} /></h1>
   {lede && <p class="lede"><Bi text={lede} block /></p>}
 </header>

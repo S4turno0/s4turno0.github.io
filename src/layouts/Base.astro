@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Bi from '../components/Bi.astro';
-import { nav, profile } from '../data/site';
+import { contact, links, nav, profile } from '../data/site';
 import type { L } from '../data/types';
 
 interface Props {
@@ -21,6 +21,8 @@ function current(href: string) {
 <!doctype html>
 <html lang="zh-Hant" data-lang="zh">
   <head>
+    <meta name="theme-color" content="#05070f" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-title-zh={titleZh} data-title-en={titleEn}>{titleZh}</title>
@@ -29,17 +31,22 @@ function current(href: string) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
     <a class="skip" href="#main"><Bi text={{ zh: '跳到本文', en: 'Skip to content' }} /></a>
     <header class="mast">
       <div class="mast-inner">
         <a class="brand" href="/">
-          <strong>{profile.name.zh}</strong>
-          <span>{profile.name.en}</span>
+          <span class="brand-mark" aria-hidden="true">HY</span>
+          <span class="brand-text">
+            <strong>{profile.name.zh} <em>{profile.name.en}</em></strong>
+            <span class="brand-aff"><Bi text={profile.affiliationShort} /></span>
+          </span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <Bi text={{ zh: '選單', en: 'Menu' }} />
@@ -65,9 +72,24 @@ function current(href: string) {
       </div>
     </main>
     <footer class="foot">
-      <div class="wrap">
-        <Bi text={profile.name} /> · <Bi text={profile.affiliation} />
+      <div class="wrap foot-grid">
+        <div>
+          <p class="mono-label">// AFFILIATION</p>
+          <p class="foot-name"><Bi text={profile.name} /> <span class="muted">{profile.degree.en}</span></p>
+          <p><Bi text={profile.affiliation} /></p>
+        </div>
+        <div>
+          <p class="mono-label">// CONTACT</p>
+          <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+          <p><Bi text={contact.office} /></p>
+        </div>
+        <div>
+          <p class="mono-label">// LINKS</p>
+          <p><a href={links.university} target="_blank" rel="noopener"><Bi text={{ zh: '國立雲林科技大學', en: 'YunTech' }} /> ↗</a></p>
+          <p><a href={links.department} target="_blank" rel="noopener"><Bi text={{ zh: '雲科大 電機工程系', en: 'YunTech EE Department' }} /> ↗</a></p>
+        </div>
       </div>
+      <div class="wrap foot-base mono">© {new Date().getFullYear()} {profile.name.en} · YunTech EE</div>
     </footer>
     <dialog id="lightbox">
       <div class="light-frame">
@@ -140,6 +162,44 @@ function current(href: string) {
       dialog?.querySelector('[data-close]')?.addEventListener('click', () => dialog?.close());
       dialog?.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
+      });
+
+      // Scroll reveal
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealSel =
+        '.page-head, main h2, .card, .panel, .paper, .award, .stat, .table-wrap, .gallery li, .figure, .note, .contact-card, .aff-card, .contact-list li, .logos';
+      const revealEls = Array.from(document.querySelectorAll<HTMLElement>(revealSel));
+      if (reduce || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        revealEls.forEach((el) => {
+          const parent = el.parentElement;
+          const idx = parent ? Array.from(parent.children).indexOf(el) : 0;
+          el.classList.add('reveal');
+          el.style.setProperty('--d', `${Math.min(idx, 6) * 70}ms`);
+          io.observe(el);
+        });
+      }
+
+      // Cursor-follow glow on cards
+      document.addEventListener('pointermove', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const card = target.closest<HTMLElement>('.card, .panel, .paper, .award, .stat, .aff-card, .contact-card');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${event.clientX - r.left}px`);
+        card.style.setProperty('--my', `${event.clientY - r.top}px`);
       });
     </script>
   </body>

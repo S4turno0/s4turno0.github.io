@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Bi from '../components/Bi.astro';
 import PageHead from '../components/PageHead.astro';
 import { education, experience, experienceNote, studyNotes } from '../data/about';
-import { intro, profile } from '../data/site';
+import { contact, intro, links, profile } from '../data/site';
 import type { L } from '../data/types';
 
 const title: L = { zh: '關於', en: 'About' };
@@ -15,6 +15,17 @@ const title: L = { zh: '關於', en: 'About' };
     title={{ zh: '關於王孝裕', en: 'About Hsiao-Yu Wang' }}
     lede={intro.lead}
   />
+
+  <section class="aff-card">
+    <p class="mono-label">// CURRENT POSITION · since {profile.since}</p>
+    <h2 class="aff-card-title"><Bi text={profile.affiliation} /></h2>
+    <dl class="aff-grid">
+      <div><dt><Bi text={{ zh: '職稱', en: 'Title' }} /></dt><dd><Bi text={profile.title} /></dd></div>
+      <div><dt><Bi text={{ zh: '系所', en: 'Department' }} /></dt><dd><a href={links.department} target="_blank" rel="noopener"><Bi text={profile.department} /> ↗</a></dd></div>
+      <div><dt><Bi text={{ zh: '學校', en: 'University' }} /></dt><dd><a href={links.university} target="_blank" rel="noopener"><Bi text={profile.university} /> ↗</a></dd></div>
+      <div><dt><Bi text={{ zh: '研究室', en: 'Office' }} /></dt><dd><Bi text={contact.office} /></dd></div>
+    </dl>
+  </section>
 
   <img
     class="portrait"

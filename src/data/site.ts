@@ -15,9 +15,17 @@ export const profile = {
   alsoKnownAs: 'Shon Wang',
   degree: { zh: '博士', en: 'Ph.D.' } satisfies L,
   affiliation: {
-    zh: '國立雲林科技大學電機工程系 助理教授',
-    en: 'Assistant Professor, Department of Electrical Engineering, National Yunlin University of Science and Technology',
+    zh: '國立雲林科技大學 電機工程系 助理教授',
+    en: 'Assistant Professor, Department of Electrical Engineering, National Yunlin University of Science and Technology (YunTech)',
   } satisfies L,
+  title: { zh: '助理教授', en: 'Assistant Professor' } satisfies L,
+  department: { zh: '電機工程系', en: 'Department of Electrical Engineering' } satisfies L,
+  university: {
+    zh: '國立雲林科技大學',
+    en: 'National Yunlin University of Science and Technology (YunTech)',
+  } satisfies L,
+  /** Short form for the header brand. */
+  affiliationShort: { zh: '雲科大 電機工程系 助理教授', en: 'Asst. Prof. · EE · YunTech' } satisfies L,
   universityShort: {
     zh: '國立雲林科技大學',
     en: 'National Yunlin University of Science and Technology',
@@ -40,11 +48,17 @@ export const profile = {
   },
 };
 
+/** Official links. Both URLs were checked to return HTTP 200 on 2026-12-01. */
+export const links = {
+  university: 'https://www.yuntech.edu.tw/',
+  department: 'https://uee.yuntech.edu.tw/',
+};
+
 export const contact = {
   email: 'shon0808@yuntech.edu.tw',
   office: {
-    zh: '雲科大工程二館 EL231',
-    en: 'Room EL231, Engineering Building II, NYUST',
+    zh: '國立雲林科技大學 工程二館 EL231',
+    en: 'Room EL231, Engineering Building II, YunTech',
   } satisfies L,
   /** Hidden on the site while empty. */
   phone: '',

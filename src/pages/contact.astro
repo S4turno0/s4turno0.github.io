@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Bi from '../components/Bi.astro';
 import PageHead from '../components/PageHead.astro';
-import { contact, profile } from '../data/site';
+import { contact, links, profile } from '../data/site';
 import type { L } from '../data/types';
 
 const title: L = { zh: '聯絡', en: 'Contact' };
@@ -20,6 +20,20 @@ const rows: { label: L; value: L; href?: string }[] = [
   {
     label: { zh: '研究室', en: 'Office' },
     value: contact.office,
+  },
+  {
+    label: { zh: '單位', en: 'Affiliation' },
+    value: profile.affiliation,
+  },
+  {
+    label: { zh: '學校網站', en: 'University' },
+    value: { zh: links.university, en: links.university },
+    href: links.university,
+  },
+  {
+    label: { zh: '系所網站', en: 'Department' },
+    value: { zh: links.department, en: links.department },
+    href: links.department,
   },
 ];
 if (contact.phone.trim()) {
@@ -51,6 +65,18 @@ if (contact.googleScholar.trim()) {
     title={{ zh: '寫信或到研究室', en: 'Write or visit' }}
     lede={profile.affiliation}
   />
+  <section class="contact-card">
+    <p class="mono-label">// AFFILIATION</p>
+    <h2 class="aff-card-title"><Bi text={profile.affiliation} /></h2>
+    <div class="contact-big">
+      <a class="btn btn-primary" href={`mailto:${contact.email}`}>✉ {contact.email}</a>
+      <span class="btn btn-static">◉ <Bi text={contact.office} /></span>
+    </div>
+    <p class="aff-links">
+      <a href={links.university} target="_blank" rel="noopener"><Bi text={{ zh: '國立雲林科技大學官網', en: 'YunTech website' }} /> ↗</a>
+      <a href={links.department} target="_blank" rel="noopener"><Bi text={{ zh: '電機工程系網站', en: 'EE Department website' }} /> ↗</a>
+    </p>
+  </section>
   <ul class="contact-list">
     {
       rows.map((row) => (
