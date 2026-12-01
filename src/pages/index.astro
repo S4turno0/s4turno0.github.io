@@ -194,17 +194,17 @@ const tags = ['AI · Smart Manufacturing', 'Sensing & Control', 'Edge Computing'
             const d = Math.hypot(dx, dy);
             if (d < maxD) {
               const t = 1 - d / maxD;
-              ctx.strokeStyle = `rgba(${Math.round(34 + 105 * (a.x / w))}, ${Math.round(211 - 120 * (a.x / w))}, 238, ${t * 0.35})`;
+              ctx.strokeStyle = `rgba(${Math.round(14 + 110 * (a.x / w))}, ${Math.round(165 - 107 * (a.x / w))}, ${Math.round(233 + 4 * (a.x / w))}, ${t * 0.32})`;
               ctx.lineWidth = 0.8;
               ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
             }
           }
           const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
           if (md < 170) {
-            ctx.strokeStyle = `rgba(167, 139, 250, ${(1 - md / 170) * 0.6})`;
+            ctx.strokeStyle = `rgba(124, 58, 237, ${(1 - md / 170) * 0.45})`;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
           }
-          ctx.fillStyle = i % 3 === 0 ? 'rgba(167,139,250,0.9)' : 'rgba(34,211,238,0.9)';
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(124,58,237,0.75)' : i % 3 === 1 ? 'rgba(14,165,233,0.8)' : 'rgba(37,99,235,0.75)';
           ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
         }
       };

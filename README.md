@@ -81,3 +81,8 @@ export default defineConfig({
 ```
 
 使用者網站（`https://<user>.github.io/`）則不要設 `base`。建置 `dist/` 後，把該目錄發布到 Pages。
+
+
+## 內容修改
+
+請參考 [EDITING.md](./EDITING.md)。
